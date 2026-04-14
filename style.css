@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Orbitron', sans-serif;
+    color: white;
+    user-select: none;
+}
+
+#navbar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: all 0.3s;
+    font-size: 0.85rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tab.active {
+    background: cyan;
+    color: black;
+    box-shadow: 0 0 20px cyan;
+}
+
+#hud {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+    padding: 0 10px;
+}
+
+.stat { font-size: 1.1rem; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+#timer { font-size: 2.5rem; font-weight: bold; color: #ff00de; text-shadow: 0 0 15px #ff00de; }
+
+#overlay-message, #overlay-end {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border-radius: 30px;
+    border: 3px solid cyan;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+    display: none;
+    min-width: 350px;
+}
+
+#overlay-message.active, #overlay-end.active { display: block; }
+
+.score-table {
+    margin: 20px auto;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.score-table tr { border-bottom: 1px solid rgba(255,255,255,0.1); }
+.score-table td { padding: 8px; }
+.score-table tr.current-run {
+    color: cyan;
+    font-weight: bold;
+    text-shadow: 0 0 10px cyan;
+    background: rgba(0, 255, 255, 0.1);
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}

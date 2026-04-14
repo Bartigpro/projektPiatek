@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Gesture Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="tab active" id="tab-circles">Kółka</div>
+        <div class="tab" id="tab-space">Kosmos</div>
+        <div class="tab" id="tab-pong">Pong</div>
+        <div class="tab" id="tab-shield">Tarcza</div>
+        <div class="tab" id="tab-paint">Malarz</div>
+        <div class="tab" id="tab-light">Światło</div>
+    </nav>
+
+    <div id="hud">
+        <div class="stat">Wynik: <span id="score">0</span></div>
+        <div id="timer">30s</div>
+        <div class="stat">Rekord: <span id="high-score">0</span></div>
+    </div>
+
+    <div id="overlay-message" class="active">
+        <h2 id="instruction-text">Pokaż dłoń 👌 aby zacząć</h2>
+    </div>
+
+    <div id="overlay-end"></div>
+
+    <video id="video" playsinline style="display: none;"></video>
+    <canvas id="canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
